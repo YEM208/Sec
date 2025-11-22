@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL_Hakamy Sec - مختبر الأمن السيبراني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #00ff41;
+            --primary-dark: #00cc33;
+            --primary-light: rgba(0, 255, 65, 0.1);
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(15, 25, 20, 0.92);
+            --text-light: #e0e0e0;
+            --danger: #ff3333;
+            --warning: #ff9933;
+            --success: #00ff41;
+            --glow: 0 0 15px rgba(0, 255, 65, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* تأثير Matrix في الخلفية */
+        .matrix-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            opacity: 0.5;
+        }
+
+        .matrix-pattern {
+            position: relative;
+            width: 1000px;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            width: 20px;
+            height: 100%;
+            font-size: 16px;
+            line-height: 18px;
+            font-weight: bold;
+            animation: fall linear infinite;
+            white-space: nowrap;
+        }
+
+        .matrix-column::before {
+            content: "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(
+                to bottom,
+                #ffffff 0%,
+                #ffffff 5%,
+                var(--primary-color) 10%,
+                var(--primary-color) 20%,
+                #00dd33 30%,
+                #00bb22 40%,
+                #009911 50%,
+                #007700 60%,
+                #005500 70%,
+                #003300 80%,
+                rgba(0, 255, 65, 0.5) 90%,
+                transparent 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            writing-mode: vertical-lr;
+            letter-spacing: 1px;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .matrix-column:nth-child(1) { left: 0px; animation-delay: -2.5s; animation-duration: 3s; }
+        .matrix-column:nth-child(2) { left: 25px; animation-delay: -3.2s; animation-duration: 4s; }
+        .matrix-column:nth-child(3) { left: 50px; animation-delay: -1.8s; animation-duration: 2.5s; }
+        .matrix-column:nth-child(4) { left: 75px; animation-delay: -2.9s; animation-duration: 3.5s; }
+        .matrix-column:nth-child(5) { left: 100px; animation-delay: -1.5s; animation-duration: 3s; }
+        .matrix-column:nth-child(6) { left: 125px; animation-delay: -3.8s; animation-duration: 4.5s; }
+        .matrix-column:nth-child(7) { left: 150px; animation-delay: -2.1s; animation-duration: 2.8s; }
+        .matrix-column:nth-child(8) { left: 175px; animation-delay: -2.7s; animation-duration: 3.2s; }
+        .matrix-column:nth-child(9) { left: 200px; animation-delay: -3.4s; animation-duration: 3.8s; }
+        .matrix-column:nth-child(10) { left: 225px; animation-delay: -1.9s; animation-duration: 2.7s; }
+        .matrix-column:nth-child(11) { left: 250px; animation-delay: -3.6s; animation-duration: 4.2s; }
+        .matrix-column:nth-child(12) { left: 275px; animation-delay: -2.3s; animation-duration: 3.1s; }
+        .matrix-column:nth-child(13) { left: 300px; animation-delay: -3.1s; animation-duration: 3.6s; }
+        .matrix-column:nth-child(14) { left: 325px; animation-delay: -2.6s; animation-duration: 2.9s; }
+        .matrix-column:nth-child(15) { left: 350px; animation-delay: -3.7s; animation-duration: 4.1s; }
+        .matrix-column:nth-child(16) { left: 375px; animation-delay: -2.8s; animation-duration: 3.3s; }
+        .matrix-column:nth-child(17) { left: 400px; animation-delay: -3.3s; animation-duration: 3.7s; }
+        .matrix-column:nth-child(18) { left: 425px; animation-delay: -2.2s; animation-duration: 2.6s; }
+        .matrix-column:nth-child(19) { left: 450px; animation-delay: -3.9s; animation-duration: 4.3s; }
+        .matrix-column:nth-child(20) { left: 475px; animation-delay: -2.4s; animation-duration: 3.4s; }
+        .matrix-column:nth-child(21) { left: 500px; animation-delay: -1.7s; animation-duration: 2.4s; }
+        .matrix-column:nth-child(22) { left: 525px; animation-delay: -3.5s; animation-duration: 3.9s; }
+        .matrix-column:nth-child(23) { left: 550px; animation-delay: -2s; animation-duration: 3s; }
+        .matrix-column:nth-child(24) { left: 575px; animation-delay: -4s; animation-duration: 4.4s; }
+        .matrix-column:nth-child(25) { left: 600px; animation-delay: -1.6s; animation-duration: 2.3s; }
+        .matrix-column:nth-child(26) { left: 625px; animation-delay: -3s; animation-duration: 3.5s; }
+        .matrix-column:nth-child(27) { left: 650px; animation-delay: -3.8s; animation-duration: 4s; }
+        .matrix-column:nth-child(28) { left: 675px; animation-delay: -2.5s; animation-duration: 2.8s; }
+        .matrix-column:nth-child(29) { left: 700px; animation-delay: -3.2s; animation-duration: 3.6s; }
+        .matrix-column:nth-child(30) { left: 725px; animation-delay: -2.7s; animation-duration: 3.2s; }
+        .matrix-column:nth-child(31) { left: 750px; animation-delay: -1.8s; animation-duration: 2.7s; }
+        .matrix-column:nth-child(32) { left: 775px; animation-delay: -3.6s; animation-duration: 4.1s; }
+        .matrix-column:nth-child(33) { left: 800px; animation-delay: -2.1s; animation-duration: 3.1s; }
+        .matrix-column:nth-child(34) { left: 825px; animation-delay: -3.4s; animation-duration: 3.7s; }
+        .matrix-column:nth-child(35) { left: 850px; animation-delay: -2.8s; animation-duration: 2.9s; }
+        .matrix-column:nth-child(36) { left: 875px; animation-delay: -3.7s; animation-duration: 4.2s; }
+        .matrix-column:nth-child(37) { left: 900px; animation-delay: -2.3s; animation-duration: 3.3s; }
+        .matrix-column:nth-child(38) { left: 925px; animation-delay: -1.9s; animation-duration: 2.5s; }
+        .matrix-column:nth-child(39) { left: 950px; animation-delay: -3.5s; animation-duration: 3.8s; }
+        .matrix-column:nth-child(40) { left: 975px; animation-delay: -2.6s; animation-duration: 3.4s; }
+
+        .matrix-column:nth-child(odd)::before {
+            content: "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン123456789";
+        }
+
+        .matrix-column:nth-child(even)::before {
+            content: "ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴァィゥェォャュョッABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        }
+
+        .matrix-column:nth-child(3n)::before {
+            content: "アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロヲン0987654321";
+        }
+
+        .matrix-column:nth-child(4n)::before {
+            content: "ンヲロヨモホノトソコオレメヘネテセケエルユムフヌツスクウリミヒニチシキイワラヤマハナタサカア";
+        }
+
+        .matrix-column:nth-child(5n)::before {
+            content: "ガザダバパギジヂビピグズヅブプゲゼデベペゴゾドボポヴァィゥェォャュョッ!@#$%^&*()_+-=[]{}|;:,.<>?";
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10%);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(200%);
+                opacity: 0;
+            }
+        }
+
+        /* محتوى الموقع */
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--primary-dark);
+            box-shadow: var(--glow);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,255,65,0.1) 0%, rgba(0,255,65,0) 70%);
+            z-index: -1;
+        }
+
+        .header:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.8);
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(0, 255, 65, 0.9);
+            letter-spacing: 3px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .password-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--primary-dark);
+            box-shadow: var(--glow);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .password-section:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.7);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 1.2rem;
+        }
+
+        .password-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 16px 50px 16px 16px;
+            background-color: rgba(5, 10, 8, 0.9);
+            border: 1px solid var(--primary-dark);
+            border-radius: 8px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            direction: ltr;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+        }
+
+        /* تخصيص نجوم كلمة المرور */
+        .password-input::-webkit-password-toggle-button {
+            display: none;
+        }
+
+        .password-input::-ms-reveal {
+            display: none;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 255, 65, 0.15);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 50%;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .toggle-password:hover {
+            background: rgba(0, 255, 65, 0.25);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+        }
+
+        .strength-section {
+            margin-top: 25px;
+        }
+
+        .strength-meter {
+            height: 12px;
+            background-color: #002200;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 255, 65, 0.3);
+            position: relative;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s, background-color 0.5s, box-shadow 0.5s;
+            border-radius: 8px;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .strength-text {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            min-height: 1.6rem;
+            font-weight: 600;
+            text-shadow: 0 0 5px currentColor;
+        }
+
+        .criteria-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--primary-dark);
+            box-shadow: var(--glow);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .criteria-section:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.7);
+        }
+
+        .criteria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .criterion {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(5, 15, 10, 0.6);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .criterion.valid {
+            border-color: rgba(0, 255, 65, 0.5);
+            background: rgba(0, 255, 65, 0.05);
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+        }
+
+        .criterion-icon {
+            margin-left: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #003300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .criterion.valid .criterion-icon {
+            background-color: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+        }
+
+        .criterion-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .tips-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--primary-dark);
+            box-shadow: var(--glow);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tips-section:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.7);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .tip-card {
+            background: rgba(5, 15, 10, 0.6);
+            border-radius: 8px;
+            padding: 18px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+            transition: left 0.6s;
+            z-index: -1;
+        }
+
+        .tip-card:hover {
+            border-color: rgba(0, 255, 65, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .tip-card:hover::before {
+            left: 100%;
+        }
+
+        /* تأثير التدفق للأمام عند الضغط */
+        .tip-card.active {
+            transform: scale(1.05) translateY(-12px);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.5), 0 0 35px rgba(0, 255, 65, 0.7);
+            z-index: 10;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+        }
+
+        .tip-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+        }
+
+        .tip-title {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            font-size: 0.9rem; /* تصغير حجم خط النصائح */
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+
+        /* زر الشريط المنبثق */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0, 255, 65, 0.2);
+            border: 1px solid rgba(0, 255, 65, 0.5);
+            border-radius: 50px;
+            color: var(--primary-color);
+            padding: 12px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .floating-btn:hover {
+            background: rgba(0, 255, 65, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.7);
+            transform: translateY(-3px);
+        }
+
+        /* نافذة الرسالة المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--primary-dark);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.7);
+            padding: 30px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff3333;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 0, 0, 0.3);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        .modal-text {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .modal-list {
+            margin: 20px 0;
+            padding-right: 20px;
+        }
+
+        .modal-list li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .modal-list li::before {
+            content: '▶';
+            color: var(--primary-color);
+            position: absolute;
+            right: -20px;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .container {
+                gap: 18px;
+            }
+            
+            .header, .password-section, .criteria-section, .tips-section {
+                padding: 20px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .description {
+                font-size: 0.95rem;
+            }
+            
+            .criteria, .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .matrix-column {
+                font-size: 14px;
+                line-height: 16px;
+                width: 18px;
+            }
+
+            .tip-card.active {
+                transform: scale(1.03) translateY(-5px);
+            }
+
+            .floating-btn {
+                bottom: 20px;
+                left: 20px;
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header, .password-section, .criteria-section, .tips-section {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .password-input {
+                padding: 14px 45px 14px 14px;
+                font-size: 1rem;
+            }
+            
+            .toggle-password {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+            
+            .matrix-column {
+                font-size: 12px;
+                line-height: 14px;
+                width: 15px;
+            }
+
+            .floating-btn {
+                bottom: 15px;
+                left: 15px;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثير Matrix في الخلفية -->
+    <div class="matrix-container">
+        <div class="matrix-pattern">
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+            <div class="matrix-column"></div>
+        </div>
+    </div>
+
+    <!-- زر الشريط المنبثق -->
+    <button class="floating-btn" id="securityTipsBtn">
+        <i class="fas fa-shield-alt"></i> نصائح الأمان
+    </button>
+
+    <!-- نافذة الرسالة المنبثقة -->
+    <div class="modal-overlay" id="securityModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">دليل الحماية من الاختراق</h2>
+            <div class="modal-text">
+                <p>في عصر التكنولوجيا الرقمية، أصبحت حماية معلوماتك الشخصية والحسابات الإلكترونية أكثر أهمية من أي وقت مضى. إليك دليل شامل لمساعدتك في تجنب الاختراق:</p>
+                
+                <h3 style="color: var(--primary-color); margin: 20px 0 10px;">كلمات المرور القوية:</h3>
+                <ul class="modal-list">
+                    <li>استخدم كلمات مرور فريدة لكل حساب</li>
+                    <li>لا تستخدم المعلومات الشخصية في كلمات المرور</li>
+                    <li>استخدم مزيجًا من الأحرف الكبيرة والصغيرة والأرقام والرموز</li>
+                    <li>استخدم كلمات مرور طويلة (12 حرفًا على الأقل)</li>
+                    <li>استخدم مدير كلمات المرور لتذكر كلمات المرور المعقدة</li>
+                </ul>
+                
+                <h3 style="color: var(--primary-color); margin: 20px 0 10px;">المصادقة الثنائية:</h3>
+                <ul class="modal-list">
+                    <li>فعّل المصادقة الثنائية على جميع حساباتك المهمة</li>
+                    <li>استخدم تطبيقات المصادقة بدلاً من الرسائل النصية عندما يكون ذلك ممكنًا</li>
+                    <li>احتفظ برموز الاستعادة في مكان آمن</li>
+                </ul>
+                
+                <h3 style="color: var(--primary-color); margin: 20px 0 10px;">التحديثات الأمنية:</h3>
+                <ul class="modal-list">
+                    <li>حافظ على تحديث نظام التشغيل وجميع التطبيقات</li>
+                    <li>استخدم برنامج مكافحة فيروسات موثوقًا وقم بتحديثه بانتظام</li>
+                    <li>فعّل جدار الحماية على جهازك</li>
+                </ul>
+                
+                <h3 style="color: var(--primary-color); margin: 20px 0 10px;">التصيد الاحتيالي:</h3>
+                <ul class="modal-list">
+                    <li>كن حذرًا من الرسائل الإلكترونية غير المتوقعة</li>
+                    <li>لا تنقر على الروابط في الرسائل المشبوهة</li>
+                    <li>تحقق دائمًا من عنوان URL للمواقع قبل إدخال معلوماتك</li>
+                    <li>لا تشارك المعلومات الحساسة عبر البريد الإلكتروني</li>
+                </ul>
+                
+                <h3 style="color: var(--primary-color); margin: 20px 0 10px;">الأمان على الشبكات:</h3>
+                <ul class="modal-list">
+                    <li>تجنب استخدام شبكات Wi-Fi العامة للوصول إلى المعلومات الحساسة</li>
+                    <li>استخدم شبكة VPN موثوقة عند الاتصال بشبكات عامة</li>
+                    <li>تأمّن شبكة Wi-Fi المنزلية بكلمة مرور قوية</li>
+                </ul>
+                
+                <p style="margin-top: 20px;">باتباع هذه الإرشادات، يمكنك تقليل خطر اختراق حساباتك بشكل كبير. تذكر أن الأمن السيبراني هو عملية مستمرة وليست حلًا لمرة واحدة.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوى الموقع -->
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">🛡 AL_Hakamy Sec</h1>
+            <p class="tagline">مختبر الأمن السيبراني - اختبار قوة كلمة المرور</p>
+            <p class="description">أداة متقدمة لتحليل قوة كلمات المرور وتقديم توصيات أمنية لتحسين حماية حساباتك</p>
+        </div>
+
+        <div class="password-section">
+            <h2 class="section-title"><i class="fas fa-lock"></i> اختبار كلمة المرور</h2>
+            <div class="password-input-container">
+                <input type="password" class="password-input" id="passwordInput" placeholder="أدخل كلمة المرور لاختبار قوتها">
+                <button class="toggle-password" id="togglePassword">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            
+            <div class="strength-section">
+                <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="strength-text" id="strengthText">أدخل كلمة المرور لمعرفة قوتها</div>
+            </div>
+        </div>
+
+        <div class="criteria-section">
+            <h2 class="section-title"><i class="fas fa-check-circle"></i> معايير قوة كلمة المرور</h2>
+            <div class="criteria">
+                <div class="criterion" id="lengthCriterion">
+                    <div class="criterion-icon">!</div>
+                    <div class="criterion-text">8 أحرف على الأقل</div>
+                </div>
+                <div class="criterion" id="uppercaseCriterion">
+                    <div class="criterion-icon">!</div>
+                    <div class="criterion-text">تحتوي على حرف كبير (A-Z)</div>
+                </div>
+                <div class="criterion" id="lowercaseCriterion">
+                    <div class="criterion-icon">!</div>
+                    <div class="criterion-text">تحتوي على حرف صغير (a-z)</div>
+                </div>
+                <div class="criterion" id="numberCriterion">
+                    <div class="criterion-icon">!</div>
+                    <div class="criterion-text">تحتوي على رقم (0-9)</div>
+                </div>
+                <div class="criterion" id="specialCriterion">
+                    <div class="criterion-icon">!</div>
+                    <div class="criterion-text">تحتوي على رمز خاص (!@#$%...)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> نصائح لأمان أفضل</h2>
+            <div class="tips-grid">
+                <div class="tip-card" id="tip1">
+                    <div class="tip-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h3 class="tip-title">استخدم كلمات مرور طويلة</h3>
+                    <p>استخدم كلمات مرور لا تقل عن 12 حرفًا، فكلما زاد طول كلمة المرور زادت صعوبة اختراقها.</p>
+                </div>
+                <div class="tip-card" id="tip2">
+                    <div class="tip-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3 class="tip-title">تجنب المعلومات الشخصية</h3>
+                    <p>لا تستخدم المعلومات الشخصية مثل الأسماء أو تواريخ الميلاد في كلمات المرور الخاصة بك.</p>
+                </div>
+                <div class="tip-card" id="tip3">
+                    <div class="tip-icon"><i class="fas fa-key"></i></div>
+                    <h3 class="tip-title">تنوع كلمات المرور</h3>
+                    <p>استخدم كلمة مرور مختلفة لكل حساب لتجنب اختراق جميع حساباتك في حال اختراق أحدها.</p>
+                </div>
+                <div class="tip-card" id="tip4">
+                    <div class="tip-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="tip-title">المصادقة الثنائية</h3>
+                    <p>فعّل المصادقة الثنائية (2FA) عندما تكون متاحة لتوفير طبقة إضافية من الحماية.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 AL_Hakamy Sec. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            const togglePassword = document.getElementById('togglePassword');
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            const criteria = {
+                length: document.getElementById('lengthCriterion'),
+                uppercase: document.getElementById('uppercaseCriterion'),
+                lowercase: document.getElementById('lowercaseCriterion'),
+                number: document.getElementById('numberCriterion'),
+                special: document.getElementById('specialCriterion')
+            };
+
+            // عناصر النافذة المنبثقة
+            const securityTipsBtn = document.getElementById('securityTipsBtn');
+            const securityModal = document.getElementById('securityModal');
+            const modalClose = document.getElementById('modalClose');
+
+            // فتح وإغلاق النافذة المنبثقة
+            securityTipsBtn.addEventListener('click', function() {
+                securityModal.classList.add('active');
+            });
+
+            modalClose.addEventListener('click', function() {
+                securityModal.classList.remove('active');
+            });
+
+            // إغلاق النافذة عند النقر خارجها
+            securityModal.addEventListener('click', function(e) {
+                if (e.target === securityModal) {
+                    securityModal.classList.remove('active');
+                }
+            });
+
+            // تأثير البطاقات التفاعلية
+            const tipCards = document.querySelectorAll('.tip-card');
+            let activeCard = null;
+
+            tipCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // إذا كانت البطاقة نشطة بالفعل، قم بإلغاء تفعيلها
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                        activeCard = null;
+                    } else {
+                        // إلغاء تفعيل البطاقة النشطة الحالية
+                        if (activeCard) {
+                            activeCard.classList.remove('active');
+                        }
+                        
+                        // تفعيل البطاقة الجديدة
+                        this.classList.add('active');
+                        activeCard = this;
+                    }
+                });
+            });
+
+            // إغلاق البطاقة النشطة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                if (activeCard && !activeCard.contains(e.target) && !e.target.classList.contains('tip-card')) {
+                    activeCard.classList.remove('active');
+                    activeCard = null;
+                }
+            });
+
+            // تبديل إظهار/إخفاء كلمة المرور
+            togglePassword.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    togglePassword.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    togglePassword.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+
+            // تحليل قوة كلمة المرور
+            passwordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                const strength = calculatePasswordStrength(password);
+                updateStrengthIndicator(strength);
+                updateCriteria(password);
+            });
+
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                
+                // طول كلمة المرور
+                if (password.length >= 8) score += 1;
+                if (password.length >= 12) score += 1;
+                if (password.length >= 16) score += 1;
+                
+                // تنوع الأحرف
+                if (/[a-z]/.test(password)) score += 1;
+                if (/[A-Z]/.test(password)) score += 1;
+                if (/[0-9]/.test(password)) score += 1;
+                if (/[^a-zA-Z0-9]/.test(password)) score += 1;
+                
+                // نقاط إضافية للتعقيد
+                if (password.length >= 20) score += 1;
+                if (/[^a-zA-Z0-9]/.test(password) && password.length >= 12) score += 1;
+                
+                return Math.min(score, 10); // الحد الأقصى للنتيجة هو 10
+            }
+
+            function updateStrengthIndicator(strength) {
+                let width = strength * 10;
+                let color, text, shadow;
+                
+                if (strength <= 3) {
+                    color = '#ff3333';
+                    text = 'ضعيفة جدًا';
+                    shadow = '0 0 15px #ff3333';
+                } else if (strength <= 5) {
+                    color = '#ff9933';
+                    text = 'ضعيفة';
+                    shadow = '0 0 15px #ff9933';
+                } else if (strength <= 7) {
+                    color = '#ffff33';
+                    text = 'جيدة';
+                    shadow = '0 0 15px #ffff33';
+                } else if (strength <= 9) {
+                    color = '#99ff33';
+                    text = 'قوية';
+                    shadow = '0 0 15px #99ff33';
+                } else {
+                    color = '#00ff41';
+                    text = 'قوية جدًا';
+                    shadow = '0 0 20px #00ff41';
+                }
+                
+                strengthBar.style.width = width + '%';
+                strengthBar.style.backgroundColor = color;
+                strengthBar.style.boxShadow = shadow;
+                strengthText.textContent = text;
+                strengthText.style.color = color;
+                strengthText.style.textShadow = shadow;
+            }
+
+            function updateCriteria(password) {
+                // طول كلمة المرور
+                if (password.length >= 8) {
+                    criteria.length.classList.add('valid');
+                } else {
+                    criteria.length.classList.remove('valid');
+                }
+                
+                // حروف كبيرة
+                if (/[A-Z]/.test(password)) {
+                    criteria.uppercase.classList.add('valid');
+                } else {
+                    criteria.uppercase.classList.remove('valid');
+                }
+                
+                // حروف صغيرة
+                if (/[a-z]/.test(password)) {
+                    criteria.lowercase.classList.add('valid');
+                } else {
+                    criteria.lowercase.classList.remove('valid');
+                }
+                
+                // أرقام
+                if (/[0-9]/.test(password)) {
+                    criteria.number.classList.add('valid');
+                } else {
+                    criteria.number.classList.remove('valid');
+                }
+                
+                // رموز خاصة
+                if (/[^a-zA-Z0-9]/.test(password)) {
+                    criteria.special.classList.add('valid');
+                } else {
+                    criteria.special.classList.remove('valid');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
